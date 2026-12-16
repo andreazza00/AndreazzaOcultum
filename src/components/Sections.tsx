@@ -1,27 +1,47 @@
-import { ABOUT, BRAND, CLIPS, FEES, NOTICE, ORACLES, PHOTOS, SOCIAL, TESTIMONIALS, WORKS, WORKS_NOTE } from "@/data/site";
+import { ABOUT, BRAND, FEES, NOTICE, ORACLES, SOCIAL, TESTIMONIALS, WORKS, WORKS_NOTE } from "@/data/site";
 import { brl } from "@/lib/format";
 import { GENERAL_MESSAGE, serviceMessage, whatsappLink } from "@/lib/whatsapp";
-import ClipCard from "./ClipCard";
 import { InstagramIcon, TikTokIcon, WhatsAppIcon } from "./Icons";
+import RitualGallery from "./RitualGallery";
 import WhatsAppButton from "./WhatsAppButton";
 
 export function Hero() {
   return (
     <section id="inicio" className="hero">
+      <div className="hero-aura" aria-hidden="true" />
       <div className="container hero-inner">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="hero-mark" src="/brand/zz-hero.png" alt="Monograma ZZ dourado" width={295} height={420} />
-        <p className="kicker">{BRAND.kicker}</p>
-        <h1 className="hero-title">{BRAND.name}</h1>
-        <p className="hero-headline">{BRAND.headline}</p>
-        <div id="hero-actions" className="hero-actions">
-          <WhatsAppButton message={GENERAL_MESSAGE} />
-          <a className="btn btn-outline" href="#consultas">
-            Ver valores
-          </a>
+        <div className="hero-photo-col">
+          <picture>
+            <source
+              type="image/webp"
+              srcSet="/hero/styverson-640.webp 640w, /hero/styverson-1035.webp 1035w"
+              sizes="(min-width: 900px) 420px, min(90vw, 350px)"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="hero-photo"
+              src="/hero/cutout_clean.png"
+              alt="Styverson Andreazza"
+              width={1035}
+              height={1194}
+            />
+          </picture>
         </div>
-        <p className="hero-intro">{BRAND.intro}</p>
-        <p className="hero-tagline">{BRAND.tagline}</p>
+        <div className="hero-text-col">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="hero-mark" src="/brand/zz-hero.png" alt="Monograma ZZ dourado" width={295} height={420} />
+          <p className="kicker">{BRAND.kicker}</p>
+          <h1 className="hero-title">{BRAND.name}</h1>
+          <p className="hero-headline">{BRAND.headline}</p>
+          <div id="hero-actions" className="hero-actions">
+            <WhatsAppButton message={GENERAL_MESSAGE} />
+            <a className="btn btn-outline" href="#consultas">
+              Ver valores
+            </a>
+          </div>
+          <p className="hero-intro">{BRAND.intro}</p>
+          <p className="hero-tagline">{BRAND.tagline}</p>
+        </div>
       </div>
     </section>
   );
@@ -115,24 +135,11 @@ export function Works() {
 }
 
 export function Rituals() {
-  const clips = [...CLIPS].sort((a, b) => Number(a.sensitive) - Number(b.sensitive));
   return (
     <section id="rituais" className="section section-alt">
       <div className="container">
         <SectionTitle eyebrow="Rituais" title="Por dentro dos rituais" />
-        <div className="photos">
-          {PHOTOS.map((p) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={p.src} src={p.src} alt={p.alt} loading="lazy" width={1290} height={2000} />
-          ))}
-        </div>
-        <div className="clips" role="list">
-          {clips.map((c) => (
-            <div key={c.id} role="listitem">
-              <ClipCard clip={c} />
-            </div>
-          ))}
-        </div>
+        <RitualGallery />
       </div>
     </section>
   );
