@@ -152,7 +152,7 @@ export const WORKS_NOTE =
   "Todos os trabalhos são realizados de forma individual, personalizada e sigilosa, com acompanhamento espiritual.";
 
 export type Photo = { src: string; alt: string };
-export type Clip = { id: string; src: string; poster: string; sensitive: boolean };
+export type Clip = { id: string; src: string; poster: string };
 
 export const PHOTOS: Photo[] = [
   { src: "/fotos/IMG_5109.jpg", alt: "Altar de ritual com velas vermelhas, frutas, pétalas e garrafas" },
@@ -161,17 +161,44 @@ export const PHOTOS: Photo[] = [
   { src: "/fotos/IMG_5106.jpg", alt: "Altar com velas acesas, frutas e imagem de santo" },
 ];
 
-// Os vídeos marcados com sensitive: true mostram animais e ficam atrás de um aviso, sem reprodução automática.
 export const CLIPS: Clip[] = [
-  { id: "IMG_1153", src: "/videos/IMG_1153.mp4", poster: "/posters/IMG_1153.jpg", sensitive: false },
-  { id: "IMG_1173", src: "/videos/IMG_1173.mp4", poster: "/posters/IMG_1173.jpg", sensitive: false },
-  { id: "IMG_3917", src: "/videos/IMG_3917.mp4", poster: "/posters/IMG_3917.jpg", sensitive: false },
-  { id: "IMG_5090", src: "/videos/IMG_5090.mp4", poster: "/posters/IMG_5090.jpg", sensitive: false },
-  { id: "IMG_5095", src: "/videos/IMG_5095.mp4", poster: "/posters/IMG_5095.jpg", sensitive: false },
-  { id: "IMG_5007", src: "/videos/IMG_5007.mp4", poster: "/posters/IMG_5007.jpg", sensitive: false },
-  { id: "IMG_4998", src: "/videos/IMG_4998.mp4", poster: "/posters/IMG_4998.jpg", sensitive: true },
-  { id: "IMG_3918", src: "/videos/IMG_3918.mp4", poster: "/posters/IMG_3918.jpg", sensitive: true },
-  { id: "IMG_3920", src: "/videos/IMG_3920.mp4", poster: "/posters/IMG_3920.jpg", sensitive: true },
+  { id: "IMG_1153", src: "/videos/IMG_1153.mp4", poster: "/posters/IMG_1153.jpg" },
+  { id: "IMG_1173", src: "/videos/IMG_1173.mp4", poster: "/posters/IMG_1173.jpg" },
+  { id: "IMG_3917", src: "/videos/IMG_3917.mp4", poster: "/posters/IMG_3917.jpg" },
+  { id: "IMG_5090", src: "/videos/IMG_5090.mp4", poster: "/posters/IMG_5090.jpg" },
+  { id: "IMG_5095", src: "/videos/IMG_5095.mp4", poster: "/posters/IMG_5095.jpg" },
+  { id: "IMG_5007", src: "/videos/IMG_5007.mp4", poster: "/posters/IMG_5007.jpg" },
+  { id: "IMG_4998", src: "/videos/IMG_4998.mp4", poster: "/posters/IMG_4998.jpg" },
+  { id: "IMG_3918", src: "/videos/IMG_3918.mp4", poster: "/posters/IMG_3918.jpg" },
+  { id: "IMG_3920", src: "/videos/IMG_3920.mp4", poster: "/posters/IMG_3920.jpg" },
+];
+
+export type GalleryItem = {
+  id: string;
+  type: "photo" | "video";
+  src: string;
+  /** Presente apenas em vídeos. */
+  poster?: string;
+  alt: string;
+  // TODO(cliente): legendas reais para cada item da galeria
+  label: string;
+};
+
+// Ordem: fotos de altar → vídeos sem animais → vídeos com animais (anteriormente "sensitive").
+export const GALLERY_ITEMS: GalleryItem[] = [
+  { id: "foto-5109", type: "photo", src: "/fotos/IMG_5109.jpg", alt: "Altar de ritual com velas vermelhas, frutas, pétalas e garrafas", label: "Altar" },
+  { id: "foto-5108", type: "photo", src: "/fotos/IMG_5108.jpg", alt: "Altar em formato de coração com velas, pipoca e pétalas de rosa", label: "Altar" },
+  { id: "foto-5117", type: "photo", src: "/fotos/IMG_5117.jpg", alt: "Altar com folhas metálicas vermelhas, frutas e velas", label: "Altar" },
+  { id: "foto-5106", type: "photo", src: "/fotos/IMG_5106.jpg", alt: "Altar com velas acesas, frutas e imagem de santo", label: "Altar" },
+  { id: "vid-1153", type: "video", src: "/videos/IMG_1153.mp4", poster: "/posters/IMG_1153.jpg", alt: "Vídeo de ritual", label: "Ritual em vídeo" },
+  { id: "vid-1173", type: "video", src: "/videos/IMG_1173.mp4", poster: "/posters/IMG_1173.jpg", alt: "Vídeo de ritual", label: "Ritual em vídeo" },
+  { id: "vid-3917", type: "video", src: "/videos/IMG_3917.mp4", poster: "/posters/IMG_3917.jpg", alt: "Vídeo de ritual", label: "Ritual em vídeo" },
+  { id: "vid-5090", type: "video", src: "/videos/IMG_5090.mp4", poster: "/posters/IMG_5090.jpg", alt: "Vídeo de ritual", label: "Ritual em vídeo" },
+  { id: "vid-5095", type: "video", src: "/videos/IMG_5095.mp4", poster: "/posters/IMG_5095.jpg", alt: "Vídeo de ritual", label: "Ritual em vídeo" },
+  { id: "vid-5007", type: "video", src: "/videos/IMG_5007.mp4", poster: "/posters/IMG_5007.jpg", alt: "Vídeo de ritual", label: "Ritual em vídeo" },
+  { id: "vid-4998", type: "video", src: "/videos/IMG_4998.mp4", poster: "/posters/IMG_4998.jpg", alt: "Vídeo de ritual", label: "Ritual em vídeo" },
+  { id: "vid-3918", type: "video", src: "/videos/IMG_3918.mp4", poster: "/posters/IMG_3918.jpg", alt: "Vídeo de ritual", label: "Ritual em vídeo" },
+  { id: "vid-3920", type: "video", src: "/videos/IMG_3920.mp4", poster: "/posters/IMG_3920.jpg", alt: "Vídeo de ritual", label: "Ritual em vídeo" },
 ];
 
 export type Testimonial = { id: string; text: string; signature: string };
